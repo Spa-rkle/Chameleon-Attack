@@ -2,37 +2,38 @@
 
 ## Introduction
 
-We developed an adaptive patch to study a challenge in object detection: a moving three-dimensional object can look quite different across views. Like a chameleon, the displayed pattern changes as the view changes.
+We design a novel type of adversarial patch —— the adaptive patch (AP) to address the problem that non-planar objects like persons in motion are difficult to hide from a real-world object detector, which can switch the displayed patch automatically according to different distances and angles, just like a chameleon that can change its patterns in different conditions.
 
-We evaluated the approach with YOLOv2, YOLOv3, YOLOv4, and SSD (Single Shot MultiBox Detector), using both digital experiments and physical recordings.
+We implemented the AP to hide some moving non-planar objects. Then we evaluate the effectiveness of the Chameleon Attack on YOLO V2-4 and SSD (Single Shot MultiBox Detector) in both the digital world and the real world.
 
 ## Warning up
 
-We begin with a toy dog. The video shows how its detection changes in YOLOv3.
+First, let's use AP to hide a toy dog.
 
 [Toy dog demonstration (MP4)](./Using%20the%20AP%20to%20make%20a%20dog%20disappear%20from%20YOLO%20V3.mp4)
 
 ## Why do we need an adaptive patch?
 
-Next, we turn to a toy truck. The change in detection across views illustrates why we chose an adaptive pattern.
+Now, let's use the AP to hide a toy truck, and we can know why the AP is necessary.
 
 [Toy truck demonstration (MP4)](./Using%20the%20AP%20to%20make%20a%20truck%20disappear%20from%20YOLO%20V3.mp4)
 
 ## The performance of the Chameleon Attack.
 
-We compare detection with and without a patch, then look at how the results vary across the other test conditions.
+Let's use zero, one and two patches to carry out the attack and see the difference.
 
 [Comparison across viewing distances (MP4)](./Chameleon%20Attack%20for%20Different%20Distances.mp4)
 
 ## Making the attack more realistic!
 
-Holding a display while walking can draw attention. In these recordings, we consider how the equipment looks during a physical demonstration as well as what the detector reports.
+Holding a tablet in front of the chest while walking may be strange and suspicious. Don't worry, we can make it super realistic! Putting the tablet into a transparent handbag, we can make the attack look natural but still be effective.
 
-- [Handbag demonstration (MP4)](./Chameleon%20Attack%20by%20a%20handbag.mp4)
-- [Additional physical demonstration (MP4)](./realistic%20demo%20of%20CA.mp4)
+[Handbag demonstration (MP4)](./Chameleon%20Attack%20by%20a%20handbag.mp4)
+
+[Additional physical demonstration (MP4)](./realistic%20demo%20of%20CA.mp4)
 
 ## Summary
 
-The display is still visible in our setup. The pattern itself can look less conspicuous when it resembles an ordinary screen image.
+Though it is kind of strange to hold a tablet in front of the body, we try our best to make the patch looks like the screensaver to some extent.
 
-Our experiments illustrate a trade-off between changing the detector’s output and keeping the display unobtrusive. New display materials could change that balance in future work.
+It is a trade-off whether we want the effectiveness or the stealthiness of the adversarial patch. With the progress of material science, maybe we will have a better displayer like a screen on the T-shirt to carry out the adversarial attack. Therefore, we believe the idea of the AP is a better solution for the adversarial attack in the real world.
